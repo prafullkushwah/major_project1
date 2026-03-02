@@ -1,0 +1,57 @@
+<% layout("/layouts/boilerplate") %>
+
+<link rel="stylesheet" href="/style.css"/>
+
+<div class="row ">
+  <div class="col-6 offset-3">
+<h2 class="mb-3 list-det">Listing Details</h2>
+
+<div class="card shadow">
+  
+  <!-- IMAGE -->
+  <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing">
+
+  <!-- BODY -->
+  <div class="card-body">
+    <h5 class="card-title"><%= listing.title %></h5>
+
+    <p class="card-text">
+    <i> owned by - <%= listing.owner.username %></i>
+    <br/>
+    <%= listing.description %></p>
+    <ul class="list-unstyled">
+      <li>₹<%= listing.price.toLocaleString("en-IN") %></li>
+      <li><%= listing.location %></li>
+      <li><%= listing.country %></li>
+    </ul>
+    <br/>
+
+      <div class="btn">
+
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark">Edit this listing</a>
+        
+        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline">
+          <button class="btn btn-danger">Delete this listing</button>
+        </form>
+      </div>
+
+  </div>
+</div>
+<div>
+  <br/>
+  <h4>leave your review</h4>
+  <form>
+    <div class="mb-3 mt-3">
+      <label for="rating" class="form-label">Rating</label>
+      <input type="range" min="1" max="5" id="review" name="review[rating]" class="form-controll">
+    </div>
+    <div>
+      <label for="comments" class="form-label">comments</label>
+      <textarea name="review[comment]" id="comment" cols="30" rows="10"></textarea>
+    </div>
+    <button class="btn btn-outline-dark">submit</button>
+  </form>
+</div>
+  </div>
+
+</div>
